@@ -3,468 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Jamal Web - تصميم مواقع إلكترونية عصرية للشركات والمطاعم والأعمال التجارية.">
-<title>Jamal Web | تصميم مواقع احترافية</title>
+<meta name="theme-color" content="#07152e">
+<meta name="description" content="Jamal Web - Professional websites for restaurants, companies and businesses.">
+<title>JAMAL WEB | Professional Web Design</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #101827;
-  --bg2: #172438;
-  --card: #1b2a40;
-  --orange: #ff9b45;
-  --gold: #ffc477;
-  --white: #f7f8fc;
-  --muted: #a8b3c5;
-  --border: rgba(255,255,255,.09);
+  --bg:#07152e;
+  --bg2:#0d2040;
+  --card:#10294b;
+  --blue:#1769ff;
+  --cyan:#11d5ed;
+  --purple:#8256ff;
+  --orange:#ff9d45;
+  --white:#f6f9ff;
+  --muted:#a9bad2;
+  --border:rgba(255,255,255,.11);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
 }
+body.en{font-family:'Inter',sans-serif;direction:ltr}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1160px,90%);margin:auto}
 
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Cairo', sans-serif;
-  line-height: 1.8;
-  overflow-x: hidden;
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(7,21,46,.91);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
-
-body.en {
-  font-family: 'Inter', sans-serif;
-  direction: ltr;
+.navbar{
+  min-height:78px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px;
 }
-
-a { text-decoration: none; color: inherit; }
-button { font: inherit; }
-
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.nav-links{
+  display:flex;align-items:center;gap:25px;list-style:none
 }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(16,24,39,.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+.nav-links a{font-size:14px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;gap:10px}
+.lang-btn,.menu-btn{
+  background:var(--card);border:1px solid var(--border);
+  color:white;padding:8px 15px;border-radius:10px
 }
+.menu-btn{display:none}
 
-.navbar {
-  min-height: 78px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -.8px;
-}
-
-.logo span { color: var(--orange); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-  list-style: none;
-}
-
-.nav-links a {
-  color: var(--muted);
-  font-size: 14px;
-  transition: .3s;
-}
-
-.nav-links a:hover { color: var(--orange); }
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.lang-btn, .menu-btn {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: white;
-  padding: 8px 14px;
-  border-radius: 9px;
-  cursor: pointer;
-}
-
-.menu-btn { display: none; }
-
-.hero {
-  min-height: 670px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  background: var(--orange);
-  filter: blur(180px);
-  opacity: .12;
-  border-radius: 50%;
-  top: 20px;
-  inset-inline-end: -150px;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-  padding: 100px 0;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgba(255,155,69,.3);
-  background: rgba(255,155,69,.08);
-  color: var(--gold);
-  padding: 7px 15px;
-  border-radius: 50px;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-.tag i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
-.hero h1 {
-  font-size: clamp(38px, 6vw, 68px);
-  font-weight: 900;
-  line-height: 1.35;
-  margin-bottom: 20px;
-}
-
-.hero h1 span {
-  color: var(--orange);
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 620px;
-  margin-bottom: 32px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 25px;
-  border-radius: 10px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.btn-primary {
-  background: var(--orange);
-  color: #172033;
-}
-
-.btn-primary:hover {
-  background: var(--gold);
-  transform: translateY(-3px);
-}
-
-.btn-outline {
-  border: 1px solid var(--border);
-  color: white;
-}
-
-.btn-outline:hover {
-  border-color: var(--orange);
-  color: var(--orange);
-}
-
-.hero-bottom {
-  display: flex;
-  gap: 35px;
-  flex-wrap: wrap;
-  margin-top: 65px;
-}
-
-.hero-stat strong {
-  display: block;
-  font-size: 17px;
-  color: var(--gold);
-}
-
-.hero-stat small { color: var(--muted); }
-
-section { padding: 90px 0; }
-
-.section-head {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 48px;
-}
-
-.section-head .mini {
-  color: var(--orange);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.section-head h2 {
-  font-size: clamp(28px, 4vw, 40px);
-  margin: 9px 0;
-}
-
-.section-head p {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.about {
-  background: var(--bg2);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 55px;
-  align-items: center;
-}
-
-.about-text h2 {
-  font-size: 35px;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.about-text h2 span { color: var(--orange); }
-
-.about-text p {
-  color: var(--muted);
-  margin-bottom: 17px;
-}
-
-.about-visual {
-  min-height: 350px;
-  border: 1px solid var(--border);
-  border-radius: 22px;
+.hero{
+  min-height:720px;display:flex;align-items:center;
+  position:relative;overflow:hidden;
   background:
-    radial-gradient(circle at 70% 25%, rgba(255,155,69,.2), transparent 35%),
-    linear-gradient(145deg,#243751,#131e30);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+  radial-gradient(ellipse at 85% 25%,rgba(23,105,255,.23),transparent 38%),
+  radial-gradient(ellipse at 5% 90%,rgba(130,86,255,.17),transparent 38%);
+}
+.hero::before{
+  content:"";position:absolute;width:420px;height:420px;
+  border-radius:50%;background:var(--cyan);
+  filter:blur(180px);opacity:.12;left:-150px;top:100px;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:45px;padding:90px 0;
+  position:relative;z-index:1;
+}
+.tag{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(17,213,237,.08);
+  border:1px solid rgba(17,213,237,.25);
+  color:var(--cyan);padding:8px 16px;
+  border-radius:50px;font-size:13px;margin-bottom:23px;
+}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.35;font-weight:900;margin-bottom:20px}
+.gradient-text{
+  background:linear-gradient(90deg,var(--cyan),#598dff,var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:16px;max-width:570px;margin-bottom:30px}
+.buttons{display:flex;flex-wrap:wrap;gap:13px}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;
+  padding:13px 24px;border-radius:11px;font-weight:800;
+  transition:.3s;border:1px solid transparent;
+}
+.btn-primary{
+  background:linear-gradient(100deg,var(--blue),#04bde9);
+  color:white;box-shadow:0 8px 30px rgba(23,105,255,.25);
+}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(23,105,255,.4)}
+.btn-outline{border-color:var(--border);background:rgba(255,255,255,.03)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-image{
+  position:relative;max-width:490px;margin:auto;
+}
+.hero-image img{
+  width:100%;border-radius:25px;
+  border:1px solid rgba(17,213,237,.35);
+  box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+.image-glow{
+  position:absolute;inset:12% -8%;
+  background:var(--blue);filter:blur(100px);
+  opacity:.23;z-index:-1;
+}
+.hero-label{
+  position:absolute;bottom:-22px;right:-15px;
+  background:#10294b;border:1px solid var(--border);
+  border-radius:14px;padding:12px 20px;
+  font-weight:800;box-shadow:0 12px 30px #0005;
+}
+.hero-label span{color:var(--cyan)}
+
+.section{padding:100px 0}
+.section-dark{background:var(--bg2)}
+.section-head{text-align:center;max-width:700px;margin:0 auto 50px}
+.mini{color:var(--cyan);font-weight:800;font-size:13px;letter-spacing:1px}
+.section-head h2{font-size:clamp(28px,4vw,42px);margin:10px 0}
+.section-head p{color:var(--muted);font-size:15px}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:55px;align-items:center;
+}
+.about-text h2{font-size:35px;line-height:1.5;margin:12px 0 20px}
+.about-text h2 span{color:var(--cyan)}
+.about-text p{color:var(--muted);margin-bottom:16px}
+.about-box{
+  border:1px solid var(--border);border-radius:22px;
+  padding:35px;background:
+  radial-gradient(circle at 90% 5%,#1769ff45,transparent 45%),
+  linear-gradient(145deg,#112c52,#101b35);
+}
+.about-box img{width:100%;border-radius:15px}
+.about-note{color:var(--cyan);font-size:13px;margin-top:15px}
+
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.service-card{
+  padding:28px;background:var(--card);
+  border:1px solid var(--border);border-radius:18px;
+  transition:.35s;position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:"";position:absolute;width:100px;height:100px;
+  border-radius:50%;background:var(--blue);
+  filter:blur(70px);opacity:0;top:0;left:0;transition:.3s;
+}
+.service-card:hover{transform:translateY(-8px);border-color:#11d5ed70}
+.service-card:hover::after{opacity:.4}
+.service-icon{
+  width:55px;height:55px;border-radius:15px;
+  display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(135deg,#1769ff30,#11d5ed25);
+  margin-bottom:18px;
+}
+.service-card h3{font-size:19px;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:14px}
+
+.showcase-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:17px;overflow:hidden;transition:.3s;
+}
+.project-card:hover{transform:translateY(-7px);border-color:var(--cyan)}
+.project-card img{width:100%;height:220px;object-fit:cover}
+.project-info{padding:20px}
+.project-info small{color:var(--cyan);font-weight:700}
+.project-info h3{font-size:19px;margin:6px 0}
+.project-info p{font-size:13px;color:var(--muted)}
+.demo-label{
+  display:inline-block;margin-top:12px;padding:4px 10px;
+  border-radius:20px;background:#8256ff22;color:#c7b5ff;
+  font-size:11px;
 }
 
-.visual-logo {
-  font-size: 55px;
-  font-weight: 900;
-  text-align: center;
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
-
-.visual-logo span { color: var(--orange); }
-
-.visual-logo small {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 5px;
+.feature{
+  text-align:center;padding:25px;border:1px solid var(--border);
+  border-radius:16px;background:#0b1c37;
 }
+.feature strong{display:block;color:var(--cyan);font-size:19px}
+.feature p{font-size:13px;color:var(--muted);margin-top:5px}
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.process-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:17px;padding:28px;
 }
-
-.service-card {
-  padding: 30px 25px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  transition: .3s;
+.process-number{
+  font-size:36px;font-weight:900;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+.process-card h3{margin:7px 0}
+.process-card p{font-size:14px;color:var(--muted)}
 
-.service-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(255,155,69,.5);
-}
-
-.service-icon {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  background: rgba(255,155,69,.12);
-  color: var(--orange);
-  border-radius: 13px;
-  font-size: 25px;
-  margin-bottom: 20px;
-}
-
-.service-card h3 {
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.service-card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.process {
-  background: var(--bg2);
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-}
-
-.process-card {
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--bg);
-}
-
-.process-number {
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--orange);
-  margin-bottom: 12px;
-}
-
-.process-card h3 { margin-bottom: 8px; }
-.process-card p { color: var(--muted); font-size: 14px; }
-
-.cta {
-  text-align: center;
-  padding: 75px 25px;
+.contact-box{
+  text-align:center;padding:75px 25px;border-radius:25px;
+  border:1px solid #11d5ed45;
   background:
-    radial-gradient(circle at 50% 100%,rgba(255,155,69,.16),transparent 60%),
-    var(--card);
-  border: 1px solid var(--border);
-  border-radius: 22px;
+  radial-gradient(ellipse at 50% 100%,#1769ff38,transparent 60%),
+  linear-gradient(135deg,#122b50,#142040);
 }
+.contact-box h2{font-size:clamp(28px,4vw,42px);margin:12px 0}
+.contact-box p{color:var(--muted);margin-bottom:28px}
 
-.cta h2 {
-  font-size: clamp(27px,4vw,40px);
-  margin-bottom: 12px;
+footer{padding:30px 0;border-top:1px solid var(--border)}
+.footer-inner{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;
 }
+footer p{font-size:13px;color:var(--muted)}
 
-.cta p {
-  color: var(--muted);
-  margin-bottom: 27px;
+.whatsapp-float{
+  position:fixed;bottom:22px;right:22px;z-index:90;
+  background:#19c875;color:#061c13;padding:12px 19px;
+  border-radius:50px;font-weight:900;box-shadow:0 8px 25px #0005;
+  transition:.3s;
 }
+.whatsapp-float:hover{transform:translateY(-5px)}
 
-footer {
-  padding: 30px 0;
-  border-top: 1px solid var(--border);
-}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-footer p { color: var(--muted); font-size: 13px; }
-
-.whatsapp-float {
-  position: fixed;
-  bottom: 22px;
-  inset-inline-end: 22px;
-  z-index: 99;
-  background: #20c875;
-  color: #071e14;
-  padding: 12px 19px;
-  border-radius: 50px;
-  font-weight: 800;
-  box-shadow: 0 8px 30px rgba(0,0,0,.25);
-  transition: .3s;
-}
-
-.whatsapp-float:hover { transform: translateY(-4px); }
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: .7s ease;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media(max-width:850px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 78px;
-    left: 0;
-    right: 0;
-    padding: 22px 5%;
-    background: #142035;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 15px;
+@media(max-width:900px){
+  .nav-links{
+    display:none;position:absolute;top:78px;left:0;right:0;
+    padding:25px 5%;background:#0c1e3a;
+    flex-direction:column;align-items:stretch;
   }
-
-  .nav-links.open { display: flex; }
-  .menu-btn { display: block; }
-  .about-grid { grid-template-columns: 1fr; }
-  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .buttons{justify-content:center}
+  .hero-image{max-width:430px}
+  .about-grid{grid-template-columns:1fr}
+  .services-grid,.showcase-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-@media(max-width:580px) {
-  .hero { min-height: 580px; }
-  .hero-content { padding: 75px 0; }
-  .hero h1 { font-size: 39px; }
-  .hero p { font-size: 15px; }
-  section { padding: 70px 0; }
-  .services-grid, .process-grid { grid-template-columns: 1fr; }
-  .hero-bottom { gap: 20px; }
-  .about-text h2 { font-size: 29px; }
-  .footer-inner { flex-direction: column; text-align: center; }
+@media(max-width:580px){
+  .hero-grid{padding:65px 0}
+  .hero h1{font-size:39px}
+  .section{padding:70px 0}
+  .services-grid,.showcase-grid,.process-grid,.features{grid-template-columns:1fr}
+  .about-text h2{font-size:29px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .hero-label{right:5px}
 }
 </style>
 </head>
@@ -479,223 +281,269 @@ footer p { color: var(--muted); font-size: 13px; }
       <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
       <li><a href="#about" data-ar="من أنا" data-en="About">من أنا</a></li>
       <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
-      <li><a href="#process" data-ar="مراحل العمل" data-en="Process">مراحل العمل</a></li>
-      <li><a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a></li>
+      <li><a href="#showcase" data-ar="نماذج التصميم" data-en="Design Samples">نماذج التصميم</a></li>
+      <li><a href="#contact" data-ar="اتصل بي" data-en="Contact">اتصل بي</a></li>
     </ul>
 
     <div class="nav-actions">
       <button class="lang-btn" onclick="changeLanguage()">EN</button>
-      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
     </div>
   </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content reveal">
+  <div class="container hero-grid">
+    <div class="reveal">
       <div class="tag">
         <i></i>
-        <span data-ar="تصميم مواقع إلكترونية عصرية" data-en="Modern Website Design">تصميم مواقع إلكترونية عصرية</span>
+        <span data-ar="تصميم وتطوير المواقع الإلكترونية" data-en="Website Design & Development">تصميم وتطوير المواقع الإلكترونية</span>
       </div>
 
       <h1>
-        <span data-ar="نصنع حضورك" data-en="Build Your">نصنع حضورك</span>
-        <span data-ar="الرقمي باحترافية" data-en="Digital Presence">الرقمي باحترافية</span>
+        <span data-ar="نحوّل أفكارك" data-en="Turning Your Ideas">نحوّل أفكارك</span>
         <br>
-        <span data-ar="وإبداع." data-en="With Creativity.">وإبداع.</span>
+        <span class="gradient-text" data-ar="إلى مواقع مميزة" data-en="Into Amazing Websites">إلى مواقع مميزة</span>
       </h1>
 
-      <p data-ar="أساعد الشركات والمطاعم والأنشطة التجارية على بناء مواقع إلكترونية عصرية، منظمة ومتجاوبة مع جميع الأجهزة، لتقديم خدماتها بشكل أفضل على الإنترنت."
-         data-en="I help companies, restaurants and businesses build modern, organized and responsive websites to present their services professionally online.">
-        أساعد الشركات والمطاعم والأنشطة التجارية على بناء مواقع إلكترونية عصرية، منظمة ومتجاوبة مع جميع الأجهزة، لتقديم خدماتها بشكل أفضل على الإنترنت.
+      <p data-ar="أساعد المطاعم والشركات وأصحاب الأعمال على بناء حضور رقمي احترافي من خلال مواقع عصرية، سريعة ومتجاوبة مع جميع الأجهزة."
+         data-en="I help restaurants, companies and businesses build a professional online presence through modern, fast and responsive websites.">
+        أساعد المطاعم والشركات وأصحاب الأعمال على بناء حضور رقمي احترافي من خلال مواقع عصرية، سريعة ومتجاوبة مع جميع الأجهزة.
       </p>
 
       <div class="buttons">
         <a href="#contact" class="btn btn-primary" data-ar="ابدأ مشروعك الآن ↙" data-en="Start Your Project ↙">ابدأ مشروعك الآن ↙</a>
-        <a href="#services" class="btn btn-outline" data-ar="اكتشف الخدمات" data-en="Explore Services">اكتشف الخدمات</a>
+        <a href="#showcase" class="btn btn-outline" data-ar="اكتشف نماذج التصميم" data-en="Explore Designs">اكتشف نماذج التصميم</a>
       </div>
+    </div>
 
-      <div class="hero-bottom">
-        <div class="hero-stat">
-          <strong>Responsive</strong>
-          <small data-ar="متوافق مع الهاتف" data-en="Mobile Friendly">متوافق مع الهاتف</small>
-        </div>
-        <div class="hero-stat">
-          <strong>Modern UI</strong>
-          <small data-ar="تصميم عصري" data-en="Modern Design">تصميم عصري</small>
-        </div>
-        <div class="hero-stat">
-          <strong>Creative</strong>
-          <small data-ar="اهتمام بالتفاصيل" data-en="Attention to Detail">اهتمام بالتفاصيل</small>
-        </div>
+    <div class="hero-image reveal">
+      <div class="image-glow"></div>
+      <img src="jamal-web.png" alt="Jamal Web Website Design Logo">
+      <div class="hero-label">
+        <span>JAMAL WEB</span> | Digital Design
       </div>
     </div>
   </div>
 </section>
 
-<section class="about" id="about">
+<!-- ABOUT -->
+<section class="section section-dark" id="about">
   <div class="container about-grid">
     <div class="about-text reveal">
-      <div class="section-head" style="text-align:inherit;margin:0 0 20px">
-        <span class="mini" data-ar="من أنا؟" data-en="WHO I AM">من أنا؟</span>
-      </div>
-
+      <span class="mini" data-ar="تعرف عليّ" data-en="ABOUT ME">تعرف عليّ</span>
       <h2>
         <span data-ar="أنا جمال،" data-en="I'm Jamal,">أنا جمال،</span>
-        <span data-ar="مهتم بتطوير الويب" data-en="a Web Development Learner">مهتم بتطوير الويب</span>
+        <span data-ar="مهتم بتصميم المواقع" data-en="a Web Design Learner">مهتم بتصميم المواقع</span>
       </h2>
-
-      <p data-ar="أعمل على تطوير مهاراتي في تصميم وبرمجة المواقع الإلكترونية، وأركز على تقديم واجهات سهلة الاستخدام، جميلة وعملية."
-         data-en="I'm developing my skills in website design and development, focusing on interfaces that are attractive, practical and easy to use.">
-        أعمل على تطوير مهاراتي في تصميم وبرمجة المواقع الإلكترونية، وأركز على تقديم واجهات سهلة الاستخدام، جميلة وعملية.
+      <p data-ar="أتعلم تطوير الويب وأعمل على بناء مواقع إلكترونية تجمع بين التصميم الجميل وسهولة الاستخدام."
+         data-en="I'm learning web development and building websites that combine attractive design with ease of use.">
+        أتعلم تطوير الويب وأعمل على بناء مواقع إلكترونية تجمع بين التصميم الجميل وسهولة الاستخدام.
       </p>
-
-      <p data-ar="هدفي هو مساعدة أصحاب الأعمال على عرض خدماتهم ومنتجاتهم بطريقة واضحة واحترافية عبر الإنترنت."
-         data-en="My goal is to help business owners present their services and products clearly and professionally online.">
-        هدفي هو مساعدة أصحاب الأعمال على عرض خدماتهم ومنتجاتهم بطريقة واضحة واحترافية عبر الإنترنت.
+      <p data-ar="أركز على مواقع الشركات والمطاعم والمقاهي والأنشطة التجارية، مع الاهتمام بتفاصيل كل مشروع واحتياجات صاحبه."
+         data-en="I focus on websites for companies, restaurants, cafes and businesses, paying attention to each project's needs.">
+        أركز على مواقع الشركات والمطاعم والمقاهي والأنشطة التجارية، مع الاهتمام بتفاصيل كل مشروع واحتياجات صاحبه.
       </p>
-
-      <a href="#contact" class="btn btn-primary" data-ar="تواصل معي" data-en="Contact Me">تواصل معي</a>
+      <a href="#services" class="btn btn-primary" data-ar="اكتشف خدماتي" data-en="Explore My Services">اكتشف خدماتي</a>
     </div>
 
-    <div class="about-visual reveal">
-      <div class="visual-logo">
-        JAMAL<span>.</span>WEB
-        <small>DIGITAL EXPERIENCE</small>
-      </div>
+    <div class="about-box reveal">
+      <img src="jamal-web.png" alt="Jamal Web Brand">
+      <div class="about-note" data-ar="الإبداع يبدأ من فكرة جيدة." data-en="Great design starts with a great idea.">الإبداع يبدأ من فكرة جيدة.</div>
     </div>
   </div>
 </section>
 
-<section id="services">
+<!-- SERVICES -->
+<section class="section" id="services">
   <div class="container">
     <div class="section-head reveal">
-      <span class="mini" data-ar="ماذا أقدم؟" data-en="WHAT I OFFER">ماذا أقدم؟</span>
-      <h2 data-ar="خدمات تصميم المواقع" data-en="Website Design Services">خدمات تصميم المواقع</h2>
-      <p data-ar="حلول رقمية تساعد نشاطك التجاري على الظهور بشكل أفضل." data-en="Digital solutions that help your business create a better online presence.">
-        حلول رقمية تساعد نشاطك التجاري على الظهور بشكل أفضل.
+      <span class="mini" data-ar="خدماتي" data-en="MY SERVICES">خدماتي</span>
+      <h2 data-ar="حلول رقمية لنشاطك التجاري" data-en="Digital Solutions For Your Business">حلول رقمية لنشاطك التجاري</h2>
+      <p data-ar="تصميم مواقع تساعدك على عرض خدماتك ومنتجاتك بطريقة منظمة وجذابة."
+         data-en="Websites that help you present your services and products in an organized and attractive way.">
+        تصميم مواقع تساعدك على عرض خدماتك ومنتجاتك بطريقة منظمة وجذابة.
       </p>
     </div>
 
     <div class="services-grid">
       <article class="service-card reveal">
-        <div class="service-icon">⌂</div>
+        <div class="service-icon">🏢</div>
         <h3 data-ar="مواقع الشركات" data-en="Company Websites">مواقع الشركات</h3>
-        <p data-ar="موقع يعرض خدمات شركتك ومعلوماتها ويساعد العملاء على التعرف على نشاطك."
-           data-en="A website presenting your company's services and information to potential customers.">
-          موقع يعرض خدمات شركتك ومعلوماتها ويساعد العملاء على التعرف على نشاطك.
-        </p>
+        <p data-ar="عرض معلومات الشركة وخدماتها وأعمالها ووسائل التواصل معها."
+           data-en="Present company information, services, work and contact details.">عرض معلومات الشركة وخدماتها وأعمالها ووسائل التواصل معها.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🍽️</div>
+        <h3 data-ar="مواقع المطاعم" data-en="Restaurant Websites">مواقع المطاعم</h3>
+        <p data-ar="قوائم الطعام والصور ومعلومات المطعم وموقعه بطريقة جذابة."
+           data-en="Attractive menus, food photos, restaurant details and location.">قوائم الطعام والصور ومعلومات المطعم وموقعه بطريقة جذابة.</p>
       </article>
 
       <article class="service-card reveal">
         <div class="service-icon">☕</div>
-        <h3 data-ar="مواقع المطاعم والمقاهي" data-en="Restaurant & Cafe Websites">مواقع المطاعم والمقاهي</h3>
-        <p data-ar="عرض قائمة الطعام والصور والموقع ومعلومات التواصل بطريقة جذابة."
-           data-en="Show menus, photos, location and contact information in an attractive way.">
-          عرض قائمة الطعام والصور والموقع ومعلومات التواصل بطريقة جذابة.
-        </p>
+        <h3 data-ar="مواقع المقاهي" data-en="Cafe Websites">مواقع المقاهي</h3>
+        <p data-ar="تصميم يعكس هوية المقهى ويعرض المشروبات والأجواء."
+           data-en="A design reflecting the cafe's identity, drinks and atmosphere.">تصميم يعكس هوية المقهى ويعرض المشروبات والأجواء.</p>
       </article>
 
       <article class="service-card reveal">
-        <div class="service-icon">▣</div>
-        <h3 data-ar="المواقع التعريفية" data-en="Personal Websites">المواقع التعريفية</h3>
-        <p data-ar="صفحات شخصية لعرض المهارات والخدمات والمعلومات المهمة."
-           data-en="Personal pages to showcase skills, services and important information.">
-          صفحات شخصية لعرض المهارات والخدمات والمعلومات المهمة.
-        </p>
+        <div class="service-icon">👤</div>
+        <h3 data-ar="المواقع الشخصية" data-en="Personal Websites">المواقع الشخصية</h3>
+        <p data-ar="صفحات تعريفية لعرض المهارات والخبرات والخدمات."
+           data-en="Personal pages showcasing skills, experience and services.">صفحات تعريفية لعرض المهارات والخبرات والخدمات.</p>
       </article>
 
       <article class="service-card reveal">
-        <div class="service-icon">✦</div>
-        <h3 data-ar="تصميم واجهات عصرية" data-en="Modern Interfaces">تصميم واجهات عصرية</h3>
-        <p data-ar="واجهات مرتبة بألوان متناسقة وتجربة استخدام سهلة."
-           data-en="Organized interfaces with balanced colors and a simple user experience.">
-          واجهات مرتبة بألوان متناسقة وتجربة استخدام سهلة.
-        </p>
+        <div class="service-icon">📱</div>
+        <h3 data-ar="التصميم المتجاوب" data-en="Responsive Design">التصميم المتجاوب</h3>
+        <p data-ar="مواقع تعمل بشكل جيد على الهاتف والحاسوب واللوحي."
+           data-en="Websites that work smoothly on phones, computers and tablets.">مواقع تعمل بشكل جيد على الهاتف والحاسوب واللوحي.</p>
       </article>
 
       <article class="service-card reveal">
-        <div class="service-icon">▤</div>
-        <h3 data-ar="تصميم متجاوب" data-en="Responsive Design">تصميم متجاوب</h3>
-        <p data-ar="مواقع تتكيف مع شاشات الهواتف والحواسيب والأجهزة اللوحية."
-           data-en="Websites that adapt to phones, tablets and desktop screens.">
-          مواقع تتكيف مع شاشات الهواتف والحواسيب والأجهزة اللوحية.
-        </p>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon">↗</div>
-        <h3 data-ar="تحسين تجربة المستخدم" data-en="User Experience">تحسين تجربة المستخدم</h3>
-        <p data-ar="تنظيم المحتوى والأزرار لتسهيل الوصول إلى المعلومات والتواصل."
-           data-en="Organizing content and buttons to make information and contact easier to find.">
-          تنظيم المحتوى والأزرار لتسهيل الوصول إلى المعلومات والتواصل.
-        </p>
+        <div class="service-icon">⚡</div>
+        <h3 data-ar="تجربة استخدام سهلة" data-en="User Experience">تجربة استخدام سهلة</h3>
+        <p data-ar="تنظيم الصفحات والأزرار لتسهيل التصفح والوصول للمعلومات."
+           data-en="Organized pages and buttons for easier navigation and access.">تنظيم الصفحات والأزرار لتسهيل التصفح والوصول للمعلومات.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="process" id="process">
+<!-- DESIGN SHOWCASE -->
+<section class="section section-dark" id="showcase">
   <div class="container">
     <div class="section-head reveal">
-      <span class="mini" data-ar="طريقة العمل" data-en="HOW I WORK">طريقة العمل</span>
-      <h2 data-ar="من الفكرة إلى الموقع" data-en="From Idea to Website">من الفكرة إلى الموقع</h2>
-      <p data-ar="خطوات واضحة لتنظيم كل مشروع." data-en="Clear steps to organize every project.">خطوات واضحة لتنظيم كل مشروع.</p>
+      <span class="mini" data-ar="أفكار التصميم" data-en="DESIGN SHOWCASE">أفكار التصميم</span>
+      <h2 data-ar="نماذج لمواقع يمكن تصميمها" data-en="Website Design Concepts">نماذج لمواقع يمكن تصميمها</h2>
+      <p data-ar="أمثلة توضيحية لأساليب التصميم التي يمكن تطويرها حسب احتياجات كل عميل."
+         data-en="Illustrative concepts that can be customized to each client's needs.">
+        أمثلة توضيحية لأساليب التصميم التي يمكن تطويرها حسب احتياجات كل عميل.
+      </p>
+    </div>
+
+    <div class="showcase-grid">
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant interior">
+        <div class="project-info">
+          <small>01 / RESTAURANT</small>
+          <h3 data-ar="موقع مطعم" data-en="Restaurant Website">موقع مطعم</h3>
+          <p data-ar="تصميم لعرض قائمة الطعام والصور ومعلومات المطعم."
+             data-en="A concept for menus, photos and restaurant information.">تصميم لعرض قائمة الطعام والصور ومعلومات المطعم.</p>
+          <span class="demo-label" data-ar="نموذج توضيحي" data-en="DESIGN CONCEPT">نموذج توضيحي</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800" alt="Modern company office">
+        <div class="project-info">
+          <small>02 / BUSINESS</small>
+          <h3 data-ar="موقع شركة" data-en="Company Website">موقع شركة</h3>
+          <p data-ar="واجهة أنيقة لعرض الخدمات وهوية الشركة."
+             data-en="A modern layout for company identity and services.">واجهة أنيقة لعرض الخدمات وهوية الشركة.</p>
+          <span class="demo-label" data-ar="نموذج توضيحي" data-en="DESIGN CONCEPT">نموذج توضيحي</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800" alt="Cafe interior">
+        <div class="project-info">
+          <small>03 / CAFE</small>
+          <h3 data-ar="موقع مقهى" data-en="Cafe Website">موقع مقهى</h3>
+          <p data-ar="تصميم يعرض المشروبات والأجواء بطريقة مميزة."
+             data-en="A stylish concept for drinks and cafe atmosphere.">تصميم يعرض المشروبات والأجواء بطريقة مميزة.</p>
+          <span class="demo-label" data-ar="نموذج توضيحي" data-en="DESIGN CONCEPT">نموذج توضيحي</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mini" data-ar="ما يميز العمل" data-en="MY APPROACH">ما يميز العمل</span>
+      <h2 data-ar="الاهتمام بالتفاصيل يصنع الفرق" data-en="Details Make The Difference">الاهتمام بالتفاصيل يصنع الفرق</h2>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <strong>Responsive</strong>
+        <p data-ar="توافق مع مختلف الأجهزة" data-en="Works across devices">توافق مع مختلف الأجهزة</p>
+      </div>
+      <div class="feature reveal">
+        <strong>Modern Design</strong>
+        <p data-ar="واجهات عصرية ومنظمة" data-en="Modern and organized interfaces">واجهات عصرية ومنظمة</p>
+      </div>
+      <div class="feature reveal">
+        <strong>Communication</strong>
+        <p data-ar="تواصل واضح خلال المشروع" data-en="Clear project communication">تواصل واضح خلال المشروع</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-dark" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mini" data-ar="طريقة العمل" data-en="MY PROCESS">طريقة العمل</span>
+      <h2 data-ar="كيف نعمل معاً؟" data-en="How Do We Work Together?">كيف نعمل معاً؟</h2>
     </div>
 
     <div class="process-grid">
       <article class="process-card reveal">
         <div class="process-number">01</div>
-        <h3 data-ar="فهم احتياجاتك" data-en="Understand Your Needs">فهم احتياجاتك</h3>
-        <p data-ar="نتعرف على نشاطك وأهداف الموقع والأقسام المطلوبة."
-           data-en="We discuss your business, website goals and required sections.">
-          نتعرف على نشاطك وأهداف الموقع والأقسام المطلوبة.
-        </p>
+        <h3 data-ar="فهم الفكرة" data-en="Understand the Idea">فهم الفكرة</h3>
+        <p data-ar="نتحدث عن نشاطك وأهداف الموقع والأقسام التي تحتاجها."
+           data-en="We discuss your business, website goals and required sections.">نتحدث عن نشاطك وأهداف الموقع والأقسام التي تحتاجها.</p>
       </article>
 
       <article class="process-card reveal">
         <div class="process-number">02</div>
         <h3 data-ar="التصميم والتطوير" data-en="Design & Development">التصميم والتطوير</h3>
-        <p data-ar="نبدأ ببناء الموقع وتنظيم المحتوى والتصميم."
-           data-en="The website structure, design and content are developed.">
-          نبدأ ببناء الموقع وتنظيم المحتوى والتصميم.
-        </p>
+        <p data-ar="ننشئ تصميم الموقع ونطوّر الصفحات والمحتوى."
+           data-en="We design the website and develop its pages and content.">ننشئ تصميم الموقع ونطوّر الصفحات والمحتوى.</p>
       </article>
 
       <article class="process-card reveal">
         <div class="process-number">03</div>
         <h3 data-ar="المراجعة والنشر" data-en="Review & Launch">المراجعة والنشر</h3>
-        <p data-ar="نراجع الموقع ونتأكد من عمل الروابط والتصميم قبل النشر."
-           data-en="We review the website and test its links and layout before launch.">
-          نراجع الموقع ونتأكد من عمل الروابط والتصميم قبل النشر.
-        </p>
+        <p data-ar="نختبر الموقع ونراجع التفاصيل قبل نشره."
+           data-en="We test the website and review the details before launch.">نختبر الموقع ونراجع التفاصيل قبل نشره.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<!-- CONTACT -->
+<section class="section" id="contact">
   <div class="container">
-    <div class="cta reveal">
+    <div class="contact-box reveal">
       <span class="mini" data-ar="لنعمل معاً" data-en="LET'S WORK TOGETHER">لنعمل معاً</span>
-      <h2 data-ar="هل لديك مشروع في ذهنك؟" data-en="Have a Project in Mind?">هل لديك مشروع في ذهنك؟</h2>
-      <p data-ar="تواصل معي لنتحدث عن موقعك الإلكتروني والفكرة التي تريد تنفيذها."
-         data-en="Contact me to discuss your website and the idea you want to build.">
-        تواصل معي لنتحدث عن موقعك الإلكتروني والفكرة التي تريد تنفيذها.
+      <h2 data-ar="هل تريد موقعاً لنشاطك التجاري؟" data-en="Need a Website for Your Business?">هل تريد موقعاً لنشاطك التجاري؟</h2>
+      <p data-ar="تواصل معي لنتحدث عن فكرتك ونوع الموقع الذي تحتاجه."
+         data-en="Contact me to discuss your idea and the website you need.">
+        تواصل معي لنتحدث عن فكرتك ونوع الموقع الذي تحتاجه.
       </p>
       <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener"
-         data-ar="تواصل عبر WhatsApp ↗" data-en="Contact on WhatsApp ↗">تواصل عبر WhatsApp ↗</a>
+         data-ar="تواصل عبر WhatsApp ↗" data-en="Contact via WhatsApp ↗">تواصل عبر WhatsApp ↗</a>
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
   <div class="container footer-inner">
     <a href="#home" class="logo">JAMAL<span>.</span>WEB</a>
-    <p>© <span id="year"></span> Jamal Web. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">جميع الحقوق محفوظة.</span></p>
-    <p data-ar="تصميم وتطوير باهتمام بالتفاصيل." data-en="Designed and developed with attention to detail.">تصميم وتطوير باهتمام بالتفاصيل.</p>
+    <p>© <span id="year"></span> JAMAL WEB. All Rights Reserved.</p>
+    <p data-ar="تصميم وتطوير مواقع إلكترونية." data-en="Website Design & Development.">تصميم وتطوير مواقع إلكترونية.</p>
   </div>
 </footer>
 
@@ -704,8 +552,9 @@ footer p { color: var(--muted); font-size: 13px; }
 </a>
 
 <script>
-// غيّر هذا الرقم إلى رقم WhatsApp الخاص بك.
-// اكتبه مع رمز الدولة، بدون + أو مسافات.
+// ضع هنا رقم عمل مخصصاً بموافقة ولي أمرك.
+// اكتبه برمز الدولة دون + أو مسافات.
+// مثال: 212XXXXXXXXX
 const WHATSAPP_NUMBER = "212627215758";
 
 document.querySelectorAll(".whatsapp-link").forEach(link => {
@@ -714,44 +563,43 @@ document.querySelectorAll(".whatsapp-link").forEach(link => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-function toggleMenu() {
+function toggleMenu(){
   document.getElementById("navLinks").classList.toggle("open");
 }
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
     document.getElementById("navLinks").classList.remove("open");
   });
 });
 
-let currentLanguage = "ar";
+let language="ar";
 
-function changeLanguage() {
-  currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+function changeLanguage(){
+  language=language==="ar"?"en":"ar";
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="ar"?"rtl":"ltr";
+  document.body.classList.toggle("en",language==="en");
 
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-  document.body.classList.toggle("en", currentLanguage === "en");
-
-  document.querySelectorAll("[data-ar]").forEach(element => {
-    element.textContent = element.getAttribute("data-" + currentLanguage);
+  document.querySelectorAll("[data-ar]").forEach(el=>{
+    el.textContent=el.getAttribute("data-"+language);
   });
 
-  document.querySelector(".lang-btn").textContent =
-    currentLanguage === "ar" ? "EN" : "AR";
+  document.querySelector(".lang-btn").textContent=
+    language==="ar"?"EN":"AR";
 }
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
       entry.target.classList.add("show");
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
 });
 </script>
 
